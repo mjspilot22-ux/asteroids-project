@@ -19,6 +19,7 @@ def main():
     while True:
         log_state()
         dt = pygame.time.Clock().tick(60) / 1000.0
+        player.update(dt)
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
