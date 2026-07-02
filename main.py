@@ -4,6 +4,8 @@ from logger import log_state
 from player import Player
 from asteroidfield import AsteroidField
 from asteroid import Asteroid
+from logger import log_event
+import sys
 
 
 def main():
@@ -22,20 +24,26 @@ def main():
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable,)
     asteroid_field = AsteroidField()
+    clock = pygame.time.Clock()
    
    # game loop 
 
     while True:
         log_state()
-        dt = pygame.time.Clock().tick(60) / 1000.0
-        updatable.update(dt)
-        screen.fill(("black"))
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+        updatable.update(dt)
+        for asteroid in asteroids:
+            if player.collides_with(asteroid):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+        screen.fill("black")
         for draw in drawable:
             draw.draw(screen)       
         pygame.display.flip()
+        dt = clock.tick(60) / 1000.0 
 
 
 if __name__ == "__main__":
